@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>newera — AI Crypto Trading Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel for luxury metallic brand logo, Outfit & Plus Jakarta Sans for clean fintech UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #040711;
+      --gold-light: #fff3c4;
+      --gold-1: #f9df8b;
+      --gold-2: #e5b342;
+      --gold-3: #b8821c;
+      --neon-blue: #38bdf8;
+      --neon-cyan: #22d3ee;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Animated Ambient Mesh Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+    }
+
+    .orb-gold {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(229, 179, 66, 0.55), transparent 70%);
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-cyan {
+      width: 340px;
+      height: 340px;
+      bottom: 8%;
+      left: -100px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 70%);
+      animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 32px) scale(1.12); }
+    }
+
+    /* Luxury Metallic Shimmering Brand Logo */
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: lowercase;
+      background: linear-gradient(120deg, #fff7d6 0%, #f9df8b 25%, #e5b342 50%, #fff3c4 75%, #b8821c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(229, 179, 66, 0.4));
+      animation: logoShine 6s linear infinite;
+    }
+
+    @keyframes logoShine {
+      to { background-position: 200% center; }
+    }
+
+    /* Frosted Glassmorphism & Luxury Gold Cards */
+    .glass-card {
+      background: linear-gradient(160deg, rgba(19, 28, 51, 0.72), rgba(9, 14, 28, 0.78));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .gold-card {
+      background: linear-gradient(145deg, rgba(229, 179, 66, 0.16) 0%, rgba(16, 24, 45, 0.88) 55%, rgba(8, 12, 24, 0.94) 100%);
+      border: 1px solid rgba(249, 223, 139, 0.38);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(229, 179, 66, 0.1), inset 0 1px 0 rgba(255, 243, 196, 0.25);
+    }
+
+    /* Primary Gold CTA with Shimmer */
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff0b8 0%, #f5cf6e 35%, #dfa630 70%, #b8821c 100%);
+      color: #070a12;
+      box-shadow: 0 8px 22px rgba(229, 179, 66, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: btnShimmer 3.8s infinite;
+    }
+
+    @keyframes btnShimmer {
+      0% { left: -100%; }
+      35%, 100% { left: 160%; }
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 10px 28px rgba(229, 179, 66, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(34, 211, 238, 0.07));
+      color: var(--neon-blue);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      transition: all 0.2s ease;
+    }
+
+    .btn-neon:hover {
+      background: rgba(56, 189, 248, 0.26);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+
+    /* Page & Modal Transitions */
+    .page {
+      display: none;
+      animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-overlay {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-overlay.open .modal-panel {
+      animation: modalPop 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Bottom Nav Active Glow */
+    .nav-btn {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-1);
+    }
+
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
+      box-shadow: 0 0 10px rgba(249, 223, 139, 0.9);
+    }
+
+    .nav-btn.active svg {
+      filter: drop-shadow(0 0 7px rgba(229, 179, 66, 0.7));
+    }
+
+    /* Upload Dropzone Shake on Missing Screenshot */
+    .shake-error {
+      animation: shake 0.42s ease-in-out;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* Toast Notification */
+    .toast {
+      transform: translateX(-50%) translateY(-100px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Custom Scrollbar for Modals */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(249, 223, 139, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="flex justify-center">
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-orb orb-gold"></div>
+  <div class="ambient-orb orb-cyan"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed top-4 left-1/2 z-[200] max-w-[90%] rounded-xl border border-[#e5b342]/70 bg-[#0b1224]/95 px-4 py-2.5 text-center text-xs font-semibold text-[#f9df8b] shadow-[0_10px_30px_rgba(0,0,0,0.65)] backdrop-blur-md"></div>
+
+  <!-- Mobile-First App Shell (Centered with subtle glowing frame on desktop) -->
+  <div class="relative z-10 flex min-h-screen w-full max-w-[460px] flex-col border-x border-white/[0.06] bg-[#040711]/75 shadow-[0_0_60px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+
+    <!-- ==================== AUTH SCREEN ==================== -->
+    <section id="auth-screen" class="flex flex-1 flex-col justify-center px-5 py-8">
+      <div class="mb-7 text-left">
+        <div class="brand-logo mb-1.5 inline-block text-4xl">newera</div>
+        <p class="text-sm font-light tracking-wide text-slate-400">Next-Generation AI Quantitative Trading</p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6">
+        <!-- Sign In / Register Tabs -->
+        <div class="mb-5 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-black/30 p-1">
+          <button id="tab-login" onclick="switchAuthTab('login')" class="rounded-xl border border-[#f5c451]/45 bg-gradient-to-br from-[#e5b342]/25 to-[#38bdf8]/15 py-2.5 text-sm font-semibold text-[#f9df8b] transition-all">
+            Sign In
+          </button>
+          <button id="tab-register" onclick="switchAuthTab('register')" class="rounded-xl border border-transparent py-2.5 text-sm font-semibold text-slate-400 transition-all">
+            Register
+          </button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-slate-400">Email or Phone Number</label>
+            <input type="text" id="auth-user" required placeholder="Enter email or phone"
+              class="w-full rounded-xl border border-[#38bdf8]/20 bg-[#050914]/90 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#e5b342] focus:ring-2 focus:ring-[#e5b342]/20" />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-slate-400">Password</label>
+            <input type="password" id="auth-pass" required placeholder="Enter password"
+              class="w-full rounded-xl border border-[#38bdf8]/20 bg-[#050914]/90 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#e5b342] focus:ring-2 focus:ring-[#e5b342]/20" />
+          </div>
+
+          <div id="ref-group" class="hidden">
+            <label class="mb-1.5 block text-xs font-medium text-slate-400">Referral / Invitation Code (Optional)</label>
+            <input type="text" id="auth-ref" placeholder="Enter invitation code if you have one"
+              class="w-full rounded-xl border border-[#38bdf8]/20 bg-[#050914]/90 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#e5b342] focus:ring-2 focus:ring-[#e5b342]/20" />
+          </div>
+
+          <button type="submit" class="btn-gold mt-2 w-full rounded-xl py-3.5 text-sm font-bold tracking-wide">
+            Continue to Verification
+          </button>
+        </form>
+
+        <div class="mt-5 flex items-center justify-center gap-1.5 text-center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <a href="https://t.me/newera_suppo" target="_blank" rel="noopener" class="text-xs font-medium text-[#38bdf8] hover:underline">
+            Need help? Contact Telegram Support (@newera_suppo)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="main-app" class="hidden flex-1 flex-col pb-24">
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.06] bg-[#040711]/85 px-4 py-3.5 backdrop-blur-xl">
+        <div class="brand-logo text-2xl">newera</div>
+        <div class="flex items-center gap-2.5">
+          <span id="user-vip-badge" class="rounded-full border border-[#f9df8b]/40 bg-gradient-to-r from-[#e5b342]/20 to-[#b8821c]/15 px-3 py-1 text-[11px] font-bold tracking-wide text-[#f9df8b] shadow-[0_0_12px_rgba(229,179,66,0.2)]">
+            VIP 0
+          </span>
+          <a href="https://t.me/newera_suppo" target="_blank" rel="noopener" title="Telegram Support"
+            class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-[#38bdf8] hover:text-[#38bdf8] hover:shadow-[0_0_12px_rgba(56,189,248,0.3)]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- PAGE 1: HOME -->
+      <main id="page-home" class="page active px-4 pt-4">
+        <!-- Luxury Gold Asset Balance Card -->
+        <div class="glass-card gold-card relative mb-4 overflow-hidden rounded-3xl p-5">
+          <div class="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-[#e5b342]/25 blur-2xl"></div>
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span class="font-medium tracking-wide text-slate-300">Total Asset Balance</span>
+            <span class="flex items-center gap-1.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#22d3ee]">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22d3ee]"></span>
+              AI Quant Active
+            </span>
+          </div>
+
+          <div class="my-3 flex items-baseline gap-2">
+            <span id="balance-val" class="text-4xl font-extrabold tracking-tight text-white">0.00</span>
+            <span class="text-sm font-bold text-[#f9df8b]">USDT</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 border-t border-white/10 pt-3.5">
+            <div>
+              <small class="block text-[10px] uppercase tracking-wider text-slate-400">Daily Profit</small>
+              <strong id="daily-yield-val" class="text-sm font-bold text-emerald-400">$0.00</strong>
+            </div>
+            <div>
+              <small class="block text-[10px] uppercase tracking-wider text-slate-400">3-Day Cycle</small>
+              <strong id="cycle-acc-val" class="text-sm font-bold text-[#f9df8b]">$0.00</strong>
+            </div>
+            <div>
+              <small class="block text-[10px] uppercase tracking-wider text-slate-400">Withdrawal</small>
+              <strong id="cycle-days-val" class="text-sm font-bold text-white">Day 0/3</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live AI Trading Performance Sparkline Card -->
+        <div class="glass-card mb-4 rounded-2xl p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-slate-200">AI Quantitative Engine</div>
+              <div class="text-[11px] text-slate-400">Real-time 24h algorithmic yield curve</div>
+            </div>
+            <span class="rounded-lg bg-emerald-500/15 px-2 py-1 text-xs font-bold text-emerald-400">+36.0% / day</span>
+          </div>
+          <div class="h-14 w-full overflow-hidden">
+            <svg id="ai-sparkline" viewBox="0 0 320 60" class="h-full w-full" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f9df8b" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+                </linearGradient>
+                <linearGradient id="sparkStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#f9df8b" />
+                  <stop offset="100%" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+              <path id="spark-area" d="M0,48 L40,42 L80,44 L120,32 L160,35 L200,22 L240,25 L280,12 L320,8 L320,60 L0,60 Z" fill="url(#sparkGrad)" />
+              <path id="spark-line" d="M0,48 L40,42 L80,44 L120,32 L160,35 L200,22 L240,25 L280,12 L320,8" fill="none" stroke="url(#sparkStroke)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Fee & Cycle Notice Banner -->
+        <div class="mb-4 flex items-center gap-2.5 rounded-2xl border border-[#38bdf8]/25 bg-[#38bdf8]/[0.08] px-3.5 py-2.5 text-xs text-sky-100">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" class="shrink-0">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Deposit fee: <b>4%</b> • Withdraw fee: <b>8%</b> • Payout cycle: <b>Every 3 days</b>.</span>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mb-5 grid grid-cols-4 gap-2.5">
+          <button onclick="openModal('deposit-modal')" class="glass-card group flex flex-col items-center gap-2 rounded-2xl py-3 text-xs font-medium text-slate-100 transition hover:-translate-y-0.5 hover:border-[#f5c451]/45">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5b342]/35 bg-gradient-to-br from-[#e5b342]/25 to-[#38bdf8]/15 text-[#f9df8b] transition group-hover:scale-105">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </div>
+            Deposit
+          </button>
+
+          <button onclick="openModal('withdraw-modal')" class="glass-card group flex flex-col items-center gap-2 rounded-2xl py-3 text-xs font-medium text-slate-100 transition hover:-translate-y-0.5 hover:border-[#f5c451]/45">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5b342]/35 bg-gradient-to-br from-[#e5b342]/25 to-[#38bdf8]/15 text-[#f9df8b] transition group-hover:scale-105">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </div>
+            Withdraw
+          </button>
+
+          <button onclick="switchPage('team')" class="glass-card group flex flex-col items-center gap-2 rounded-2xl py-3 text-xs font-medium text-slate-100 transition hover:-translate-y-0.5 hover:border-[#f5c451]/45">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5b342]/35 bg-gradient-to-br from-[#e5b342]/25 to-[#38bdf8]/15 text-[#f9df8b] transition group-hover:scale-105">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </div>
+            Share
+          </button>
+
+          <a href="https://t.me/newera_suppo" target="_blank" rel="noopener" class="glass-card group flex flex-col items-center gap-2 rounded-2xl py-3 text-xs font-medium text-slate-100 transition hover:-translate-y-0.5 hover:border-[#38bdf8]/50">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#38bdf8]/35 bg-gradient-to-br from-[#38bdf8]/25 to-[#e5b342]/15 text-[#38bdf8] transition group-hover:scale-105">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </div>
+            Support
+          </a>
+        </div>
+
+        <!-- Live Market Preview -->
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-sm font-bold tracking-wide text-slate-100">Market Overview</h2>
+          <button onclick="switchPage('quotes')" class="text-xs font-semibold text-[#38bdf8] hover:underline">See all →</button>
+        </div>
+        <div id="home-quotes-preview" class="space-y-2.5"></div>
+      </main>
+
+      <!-- PAGE 2: TEAM -->
+      <main id="page-team" class="page px-4 pt-4">
+        <div class="glass-card gold-card mb-4 rounded-3xl p-5">
+          <div class="mb-1 text-xs font-medium text-slate-300">Your Referral Code</div>
+          <div class="flex items-center justify-between gap-2">
+            <strong id="my-ref-code" class="text-2xl font-extrabold tracking-widest text-[#f9df8b]">NEWERA778</strong>
+            <button onclick="copyText('NEWERA778', 'Referral code copied!')" class="btn-gold rounded-xl px-4 py-2 text-xs font-bold">Copy Code</button>
+          </div>
+          <p class="mt-2.5 text-xs text-slate-400">Share your code to build your newera partner network and earn multi-tier rewards.</p>
+        </div>
+
+        <div class="glass-card mb-4 grid grid-cols-3 gap-2 rounded-2xl p-4 text-center">
+          <div>
+            <small class="block text-[11px] text-slate-400">Team Size</small>
+            <strong class="text-base font-bold">0</strong>
+          </div>
+          <div>
+            <small class="block text-[11px] text-slate-400">Active VIPs</small>
+            <strong class="text-base font-bold">0</strong>
+          </div>
+          <div>
+            <small class="block text-[11px] text-slate-400">Team Bonus</small>
+            <strong class="text-base font-bold text-[#f9df8b]">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="mb-3 text-sm font-bold">3-Level Commission Tiers</div>
+          <div class="flex justify-between border-b border-white/10 py-2.5 text-xs">
+            <span class="text-slate-300">Level 1 Partners</span><strong class="text-[#f9df8b]">8%</strong>
+          </div>
+          <div class="flex justify-between border-b border-white/10 py-2.5 text-xs">
+            <span class="text-slate-300">Level 2 Partners</span><strong class="text-[#38bdf8]">4%</strong>
+          </div>
+          <div class="flex justify-between py-2.5 text-xs">
+            <span class="text-slate-300">Level 3 Partners</span><strong class="text-slate-400">2%</strong>
+          </div>
+        </div>
+      </main>
+
+      <!-- PAGE 3: QUOTES -->
+      <main id="page-quotes" class="page px-4 pt-4">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-sm font-bold">Live Crypto Quotes</h2>
+          <span class="rounded-md bg-[#38bdf8]/15 px-2 py-0.5 text-[11px] font-semibold text-[#38bdf8]">USDT Pairs</span>
+        </div>
+        <div id="quotes-list" class="space-y-2.5"></div>
+      </main>
+
+      <!-- PAGE 4: AI WALLET -->
+      <main id="page-aiwallet" class="page px-4 pt-4">
+        <div class="glass-card gold-card mb-4 rounded-3xl p-5">
+          <div class="mb-1 text-[11px] font-bold tracking-widest text-[#22d3ee]">AI QUANT ENGINE v5.0</div>
+          <h3 class="mb-2 text-xl font-bold text-white">Daily Profit Generator</h3>
+          <p class="mb-4 text-xs leading-relaxed text-slate-300">
+            Your active VIP package generates high-yield profit <b>every single day</b>. For example, VIP 1 ($100) credits <b>$36/day</b> and unlocks <b>$108</b> for withdrawal every 3 days.
+          </p>
+
+          <div class="mb-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3.5">
+            <div>
+              <small class="block text-[10px] uppercase text-slate-400">Active Plan</small>
+              <strong id="ai-active-plan" class="text-sm font-bold text-white">None</strong>
+            </div>
+            <div>
+              <small class="block text-[10px] uppercase text-slate-400">Accumulated</small>
+              <strong id="ai-accumulated" class="text-sm font-bold text-emerald-400">$0.00</strong>
+            </div>
+            <div>
+              <small class="block text-[10px] uppercase text-slate-400">Next Payout</small>
+              <strong id="ai-next-payout" class="text-sm font-bold text-[#f9df8b]">3 Days</strong>
+            </div>
+          </div>
+
+          <button onclick="claimDailyYield()" class="btn-gold w-full rounded-xl py-3.5 text-sm font-bold">
+            Run Daily AI Quant Cycle (+Daily Profit)
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="mb-2.5 text-sm font-bold">Platform Rules</div>
+          <ul class="list-disc space-y-1.5 pl-5 text-xs text-slate-400">
+            <li>Deposit Fee: <b class="text-white">4%</b> (Payment screenshot required)</li>
+            <li>Withdrawal Fee: <b class="text-white">8%</b></li>
+            <li>Withdrawal Cycle: <b class="text-[#f9df8b]">Every 3 Days</b></li>
+            <li>VIP Activation: <b class="text-white">Balance resets to 0.00 USDT upon activation</b></li>
+            <li>Contract Duration: <b class="text-white">45 Days per VIP</b></li>
+          </ul>
+        </div>
+      </main>
+
+      <!-- PAGE 5: VIP PACKAGES -->
+      <main id="page-vip" class="page px-4 pt-4">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-sm font-bold">VIP Investment Tiers</h2>
+          <span class="rounded-full border border-[#f9df8b]/35 bg-[#e5b342]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#f9df8b]">45 Days • Daily Yield</span>
+        </div>
+        <div id="vip-list" class="space-y-3"></div>
+      </main>
+
+      <!-- PAGE 6: MINE -->
+      <main id="page-mine" class="page px-4 pt-4">
+        <div class="glass-card gold-card mb-4 flex items-center gap-3.5 rounded-3xl p-4">
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#fff0b8] via-[#e5b342] to-[#b8821c] text-2xl font-extrabold text-[#060913] shadow-[0_0_20px_rgba(229,179,66,0.35)]">
+            N
+          </div>
+          <div>
+            <div id="mine-username" class="text-base font-bold text-white">Trader</div>
+            <div class="mt-0.5 text-xs text-slate-400">
+              UID: 849201 • <span id="mine-vip-status" class="font-bold text-[#f9df8b]">VIP 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <button onclick="openModal('deposit-modal')" class="glass-card flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-100 transition hover:border-[#f5c451]/40">
+            <span>Deposit Funds (4% Fee)</span>
+            <span class="text-[#f9df8b]">→</span>
+          </button>
+
+          <button onclick="openModal('withdraw-modal')" class="glass-card flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-100 transition hover:border-[#f5c451]/40">
+            <span>Withdraw Funds (8% Fee • 3-Day Cycle)</span>
+            <span class="text-[#f9df8b]">→</span>
+          </button>
+
+          <a href="https://t.me/newera_suppo" target="_blank" rel="noopener" class="glass-card flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-100 transition hover:border-[#38bdf8]/45">
+            <span>Official Telegram Support (@newera_suppo)</span>
+            <span class="font-semibold text-[#38bdf8]">Open ↗</span>
+          </a>
+
+          <button onclick="logout()" class="glass-card flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-sm font-medium text-red-400 transition hover:border-red-400/40">
+            <span>Sign Out</span>
+            <span>⎋</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- BOTTOM NAVIGATION (6 DEDICATED BUTTONS) -->
+      <nav class="fixed bottom-0 left-1/2 z-40 grid w-full max-w-[460px] -translate-x-1/2 grid-cols-6 border-t border-white/10 bg-[#050914]/95 px-1 py-2.5 backdrop-blur-xl">
+        <button id="nav-home" onclick="switchPage('home')" class="nav-btn active flex flex-col items-center gap-1 py-1 text-[10px] font-medium text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Home
+        </button>
+
+        <button id="nav-team" onclick="switchPage('team')" class="nav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-medium text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Team
+        </button>
+
+        <button id="nav-quotes" onclick="switchPage('quotes')" class="nav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-medium text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          Quotes
+        </button>
+
+        <button id="nav-aiwallet" onclick="switchPage('aiwallet')" class="nav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-medium text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+          AI Wallet
+        </button>
+
+        <button id="nav-vip" onclick="switchPage('vip')" class="nav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-bold text-[#e5b342]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+          </svg>
+          VIP
+        </button>
+
+        <button id="nav-mine" onclick="switchPage('mine')" class="nav-btn flex flex-col items-center gap-1 py-1 text-[10px] font-medium text-slate-400">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Mine
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== 4-DIGIT SECURITY VERIFICATION MODAL ==================== -->
+  <div id="captcha-modal" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="modal-panel w-full max-w-[390px] rounded-3xl border border-[#f5c451]/45 bg-[#0a1020]/95 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#f9df8b]">Security Verification</h3>
+        <button onclick="closeModal('captcha-modal')" class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-slate-300 hover:bg-white/15">×</button>
+      </div>
+      <p class="text-xs text-slate-400">Enter the unique 4-digit verification code below to access your newera account.</p>
+
+      <div class="my-4 flex items-center justify-between rounded-2xl border border-dashed border-[#e5b342]/70 bg-gradient-to-r from-[#38bdf8]/10 to-[#e5b342]/15 px-4 py-3.5">
+        <span id="captcha-display" class="select-none font-serif text-3xl font-extrabold tracking-[8px] text-[#f9df8b] drop-shadow-[0_0_10px_rgba(229,179,66,0.5)]">4829</span>
+        <button type="button" onclick="generateCaptcha()" class="btn-neon rounded-xl px-3 py-1.5 text-xs font-semibold">Refresh</button>
+      </div>
+
+      <input type="text" id="captcha-input" maxlength="4" inputmode="numeric" placeholder="0000"
+        class="mb-4 w-full rounded-xl border border-[#38bdf8]/30 bg-[#050914] py-3 text-center text-xl font-bold tracking-[10px] text-white outline-none focus:border-[#e5b342]" />
+
+      <button onclick="verifyCaptcha()" class="btn-gold w-full rounded-xl py-3.5 text-sm font-bold">Verify &amp; Enter</button>
+    </div>
+  </div>
+
+  <!-- ==================== DEPOSIT MODAL (MANDATORY SCREENSHOT UPLOAD) ==================== -->
+  <div id="deposit-modal" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="modal-panel max-h-[90vh] w-full max-w-[410px] overflow-y-auto rounded-3xl border border-[#f5c451]/45 bg-[#0a1020]/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#f9df8b]">Deposit Crypto</h3>
+        <button onclick="closeModal('deposit-modal')" class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-slate-300 hover:bg-white/15">×</button>
+      </div>
+
+      <!-- Deposit Amount -->
+      <div class="mb-3">
+        <label class="mb-1 block text-xs font-medium text-slate-400">1. Deposit Amount (USDT)</label>
+        <input type="number" id="deposit-amount" min="1" placeholder="Min. 100 USDT" oninput="updateDepositCalc()"
+          class="w-full rounded-xl border border-[#38bdf8]/25 bg-[#050914] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#e5b342]" />
+      </div>
+
+      <!-- 4% Fee Calculator -->
+      <div id="deposit-calc" class="mb-3.5 rounded-xl border border-[#38bdf8]/25 bg-[#38bdf8]/10 p-3 text-xs leading-relaxed">
+        Deposit Fee (4%): <b>0.00 USDT</b><br />
+        Net Credited Amount: <b class="text-[#f9df8b]">0.00 USDT</b>
+      </div>
+
+      <!-- Deposit Addresses -->
+      <div class="mb-4 space-y-2">
+        <div class="rounded-xl border border-white/10 bg-[#050914]/80 p-3">
+          <div class="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#f9df8b]">
+            <span>Litecoin (LTC)</span>
+            <button type="button" onclick="copyText('LYDxtTKCRPSpEuprisUYPvTkVexWdvo12Z', 'LTC address copied!')" class="btn-neon rounded-lg px-2.5 py-1 text-[11px]">Copy</button>
+          </div>
+          <div class="break-all rounded-lg bg-white/5 p-2 font-mono text-[11px] text-slate-300">LYDxtTKCRPSpEuprisUYPvTkVexWdvo12Z</div>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-[#050914]/80 p-3">
+          <div class="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#f9df8b]">
+            <span>Bitcoin (BTC)</span>
+            <button type="button" onclick="copyText('1GFe8etwohxA3FA7bNQBjfKnWsoZ3NU8DJ', 'BTC address copied!')" class="btn-neon rounded-lg px-2.5 py-1 text-[11px]">Copy</button>
+          </div>
+          <div class="break-all rounded-lg bg-white/5 p-2 font-mono text-[11px] text-slate-300">1GFe8etwohxA3FA7bNQBjfKnWsoZ3NU8DJ</div>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-[#050914]/80 p-3">
+          <div class="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#f9df8b]">
+            <span>Tron (TRX)</span>
+            <button type="button" onclick="copyText('TWC6QDYL2y3HU9WUSNjjswWRMQXb8ixWx9', 'TRX address copied!')" class="btn-neon rounded-lg px-2.5 py-1 text-[11px]">Copy</button>
+          </div>
+          <div class="break-all rounded-lg bg-white/5 p-2 font-mono text-[11px] text-slate-300">TWC6QDYL2y3HU9WUSNjjswWRMQXb8ixWx9</div>
+        </div>
+      </div>
+
+      <!-- Mandatory Payment Screenshot Upload -->
+      <div class="mb-4">
+        <label class="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-300">
+          <span>2. Upload Payment Screenshot <span class="text-red-400">*</span></span>
+          <span class="text-[10px] text-[#f9df8b]">Required</span>
+        </label>
+
+        <input type="file" id="deposit-screenshot-input" accept="image/*" class="hidden" onchange="handleScreenshotSelect(event)" />
+
+        <!-- Dropzone -->
+        <div id="upload-dropzone" onclick="document.getElementById('deposit-screenshot-input').click()"
+          class="cursor-pointer rounded-2xl border-2 border-dashed border-[#38bdf8]/35 bg-[#050914]/80 p-4 text-center transition hover:border-[#f9df8b]/60 hover:bg-[#0c1428]">
+          <div id="upload-placeholder" class="flex flex-col items-center gap-1.5">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#38bdf8]/15 text-[#38bdf8]">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-slate-200">Tap or drag payment screenshot here</span>
+            <span class="text-[10px] text-slate-400">Supports PNG, JPG, WEBP (any image)</span>
+          </div>
+
+          <!-- Selected Preview -->
+          <div id="upload-preview-box" class="hidden items-center justify-between gap-3 text-left">
+            <div class="flex items-center gap-3 overflow-hidden">
+              <img id="upload-thumb" src="" alt="Payment Proof" class="h-12 w-12 shrink-0 rounded-xl border border-[#f9df8b]/40 object-cover" />
+              <div class="min-w-0">
+                <div id="upload-filename" class="truncate text-xs font-semibold text-emerald-400">screenshot.png</div>
+                <div class="text-[10px] text-slate-400">Proof attached ✓</div>
+              </div>
+            </div>
+            <button type="button" onclick="removeScreenshot(event)" class="shrink-0 rounded-lg border border-red-400/35 bg-red-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-red-300 hover:bg-red-500/25">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="submitDeposit()" class="btn-gold w-full rounded-xl py-3.5 text-sm font-bold">Confirm Deposit</button>
+    </div>
+  </div>
+
+  <!-- ==================== WITHDRAW MODAL ==================== -->
+  <div id="withdraw-modal" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="modal-panel max-h-[88vh] w-full max-w-[400px] overflow-y-auto rounded-3xl border border-[#f5c451]/45 bg-[#0a1020]/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#f9df8b]">Withdraw Funds</h3>
+        <button onclick="closeModal('withdraw-modal')" class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-slate-300 hover:bg-white/15">×</button>
+      </div>
+
+      <div class="mb-3 rounded-xl border border-[#38bdf8]/25 bg-[#38bdf8]/10 p-3 text-xs leading-relaxed">
+        Withdrawal Cycle: <b class="text-[#f9df8b]">Every 3 Days</b><br />
+        Current Progress: <b id="wd-cycle-status">Day 0 / 3</b><br />
+        Accumulated Cycle Profit: <b id="wd-cycle-profit" class="text-emerald-400">0.00 USDT</b>
+      </div>
+
+      <div class="mb-3">
+        <label class="mb-1 block text-xs text-slate-400">Destination Wallet Address (TRC20 / LTC / BTC)</label>
+        <input type="text" id="withdraw-address" placeholder="Paste your wallet address"
+          class="w-full rounded-xl border border-[#38bdf8]/25 bg-[#050914] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#e5b342]" />
+      </div>
+
+      <div class="mb-3">
+        <label class="mb-1 block text-xs text-slate-400">Amount to Withdraw (USDT)</label>
+        <input type="number" id="withdraw-amount" min="1" placeholder="Enter amount" oninput="updateWithdrawCalc()"
+          class="w-full rounded-xl border border-[#38bdf8]/25 bg-[#050914] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#e5b342]" />
+      </div>
+
+      <div id="withdraw-calc" class="mb-4 rounded-xl border border-[#38bdf8]/25 bg-[#38bdf8]/10 p-3 text-xs leading-relaxed">
+        Withdrawal Fee (8%): <b>0.00 USDT</b><br />
+        You Receive: <b class="text-[#f9df8b]">0.00 USDT</b>
+      </div>
+
+      <button onclick="submitWithdraw()" class="btn-gold w-full rounded-xl py-3.5 text-sm font-bold">Submit Withdrawal</button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== VIP PACKAGES (VIP 1 starts at 100 USDT -> $36/day -> $108 / 3 days) ====================
+    const VIP_PACKAGES = [
+      { level: 1,  price: 100,  daily: 36,  days: 45 },
+      { level: 2,  price: 120,  daily: 42,  days: 45 },
+      { level: 3,  price: 170,  daily: 60,  days: 45 },
+      { level: 4,  price: 230,  daily: 81,  days: 45 },
+      { level: 5,  price: 290,  daily: 102, days: 45 },
+      { level: 6,  price: 340,  daily: 120, days: 45 },
+      { level: 7,  price: 400,  daily: 141, days: 45 },
+      { level: 8,  price: 490,  daily: 174, days: 45 },
+      { level: 9,  price: 550,  daily: 195, days: 45 },
+      { level: 10, price: 620,  daily: 222, days: 45 },
+      { level: 11, price: 720,  daily: 258, days: 45 },
+      { level: 12, price: 800,  daily: 288, days: 45 },
+      { level: 13, price: 890,  daily: 321, days: 45 },
+      { level: 14, price: 990,  daily: 357, days: 45 },
+      { level: 15, price: 1020, daily: 369, days: 45 },
+      { level: 16, price: 1150, daily: 417, days: 45 },
+      { level: 17, price: 1250, daily: 456, days: 45 },
+      { level: 18, price: 1350, daily: 495, days: 45 },
+      { level: 19, price: 1450, daily: 534, days: 45 },
+      { level: 20, price: 1550, daily: 570, days: 45 },
+      { level: 21, price: 1650, daily: 609, days: 45 },
+      { level: 22, price: 1750, daily: 648, days: 45 },
+      { level: 23, price: 1900, daily: 708, days: 45 }
+    ];
+
+    const QUOTES = [
+      { symbol: 'BTC', name: 'Bitcoin',  price: 96420.50, change: 2.45 },
+      { symbol: 'ETH', name: 'Ethereum', price: 3428.10,  change: 1.82 },
+      { symbol: 'SOL', name: 'Solana',   price: 214.65,   change: 4.12 },
+      { symbol: 'TRX', name: 'Tron',     price: 0.2485,   change: 1.15 },
+      { symbol: 'LTC', name: 'Litecoin', price: 108.40,   change: -0.64 },
+      { symbol: 'BNB', name: 'BNB',      price: 695.20,   change: 0.94 }
+    ];
+
+    // ==================== STATE ====================
+    let currentCaptcha = '';
+    let selectedScreenshotFile = null;
+    let state = {
+      loggedIn: false,
+      user: '',
+      balance: 0,
+      vipLevel: 0,
+      dailyYield: 0,
+      cycleDays: 0,
+      cycleAccumulated: 0
+    };
+
+    try {
+      const saved = localStorage.getItem('newera_v2_state');
+      if (saved) state = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('newera_v2_state', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ==================== TOAST & CLIPBOARD ====================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (err) {
+        showToast('Copied: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== AUTH & 4-DIGIT CAPTCHA ====================
+    function switchAuthTab(mode) {
+      const loginBtn = document.getElementById('tab-login');
+      const regBtn = document.getElementById('tab-register');
+      const activeClasses = ['bg-gradient-to-br', 'from-[#e5b342]/25', 'to-[#38bdf8]/15', 'text-[#f9df8b]', 'border-[#f5c451]/45'];
+      const inactiveClasses = ['text-slate-400', 'border-transparent'];
+
+      if (mode === 'login') {
+        loginBtn.classList.add(...activeClasses);
+        loginBtn.classList.remove(...inactiveClasses);
+        regBtn.classList.remove(...activeClasses);
+        regBtn.classList.add(...inactiveClasses);
+        document.getElementById('ref-group').classList.add('hidden');
+      } else {
+        regBtn.classList.add(...activeClasses);
+        regBtn.classList.remove(...inactiveClasses);
+        loginBtn.classList.remove(...activeClasses);
+        loginBtn.classList.add(...inactiveClasses);
+        document.getElementById('ref-group').classList.remove('hidden');
+      }
+    }
+
+    function generateCaptcha() {
+      currentCaptcha = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('captcha-display').textContent = currentCaptcha;
+      document.getElementById('captcha-input').value = '';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      generateCaptcha();
+      openModal('captcha-modal');
+    }
+
+    function verifyCaptcha() {
+      const entered = document.getElementById('captcha-input').value.trim();
+      if (entered !== currentCaptcha) {
+        showToast('Invalid 4-digit code. Please try again.');
+        generateCaptcha();
+        return;
+      }
+      state.loggedIn = true;
+      state.user = document.getElementById('auth-user').value.trim() || 'Trader';
+      saveState();
+      closeModal('captcha-modal');
+      initApp();
+      showToast('Welcome to newera!');
+    }
+
+    function logout() {
+      state.loggedIn = false;
+      saveState();
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('flex');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('Signed out successfully');
+    }
+
+    // ==================== NAVIGATION & MODALS ====================
+    function switchPage(pageName) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      document.getElementById('nav-' + pageName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      if (id === 'withdraw-modal') {
+        document.getElementById('wd-cycle-status').textContent = `Day ${state.cycleDays} / 3`;
+        document.getElementById('wd-cycle-profit').textContent = `${state.cycleAccumulated.toFixed(2)} USDT`;
+      }
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // ==================== DEPOSIT SCREENSHOT HANDLING ====================
+    const dropzone = document.getElementById('upload-dropzone');
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#f9df8b]');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-[#f9df8b]');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#f9df8b]');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        processScreenshotFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    function handleScreenshotSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (file) processScreenshotFile(file);
+    }
+
+    function processScreenshotFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Please upload a valid image file.');
+        return;
+      }
+      selectedScreenshotFile = file;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById('upload-thumb').src = ev.target.result;
+        document.getElementById('upload-filename').textContent = file.name;
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('upload-preview-box').classList.remove('hidden');
+        document.getElementById('upload-preview-box').classList.add('flex');
+        dropzone.classList.remove('shake-error');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeScreenshot(e) {
+      if (e) e.stopPropagation();
+      selectedScreenshotFile = null;
+      document.getElementById('deposit-screenshot-input').value = '';
+      document.getElementById('upload-thumb').src = '';
+      document.getElementById('upload-placeholder').classList.remove('hidden');
+      document.getElementById('upload-preview-box').classList.add('hidden');
+      document.getElementById('upload-preview-box').classList.remove('flex');
+    }
+
+    // ==================== DEPOSIT (4% FEE) & WITHDRAW (8% FEE, 3-DAY CYCLE) ====================
+    function updateDepositCalc() {
+      const amt = parseFloat(document.getElementById('deposit-amount').value) || 0;
+      const fee = amt * 0.04;
+      const net = amt - fee;
+      document.getElementById('deposit-calc').innerHTML = `
+        Deposit Fee (4%): <b>${fee.toFixed(2)} USDT</b><br />
+        Net Credited Amount: <b class="text-[#f9df8b]">${net.toFixed(2)} USDT</b>
+      `;
+    }
+
+    function submitDeposit() {
+      const amt = parseFloat(document.getElementById('deposit-amount').value) || 0;
+      if (amt <= 0) {
+        showToast('Please enter a valid deposit amount.');
+        return;
+      }
+      if (!selectedScreenshotFile) {
+        showToast('Payment screenshot is required to confirm deposit!');
+        dropzone.classList.remove('shake-error');
+        void dropzone.offsetWidth; // trigger reflow for animation
+        dropzone.classList.add('shake-error');
+        return;
+      }
+
+      const net = amt * 0.96; // 4% deposit fee
+      state.balance += net;
+      saveState();
+      renderDashboard();
+      closeModal('deposit-modal');
+      document.getElementById('deposit-amount').value = '';
+      updateDepositCalc();
+      removeScreenshot();
+      showToast(`Deposit confirmed! +${net.toFixed(2)} USDT credited.`);
+    }
+
+    function updateWithdrawCalc() {
+      const amt = parseFloat(document.getElementById('withdraw-amount').value) || 0;
+      const fee = amt * 0.08;
+      const net = amt - fee;
+      document.getElementById('withdraw-calc').innerHTML = `
+        Withdrawal Fee (8%): <b>${fee.toFixed(2)} USDT</b><br />
+        You Receive: <b class="text-[#f9df8b]">${net.toFixed(2)} USDT</b>
+      `;
+    }
+
+    function submitWithdraw() {
+      const addr = document.getElementById('withdraw-address').value.trim();
+      const amt = parseFloat(document.getElementById('withdraw-amount').value) || 0;
+      if (state.cycleDays < 3) {
+        showToast(`Withdrawals unlock every 3 days (Current: Day ${state.cycleDays}/3).`);
+        return;
+      }
+      if (!addr) {
+        showToast('Please enter your destination wallet address.');
+        return;
+      }
+      if (amt <= 0 || amt > state.balance) {
+        showToast('Insufficient balance for this withdrawal.');
+        return;
+      }
+      const net = amt * 0.92; // 8% withdrawal fee
+      state.balance -= amt;
+      state.cycleDays = 0;
+      state.cycleAccumulated = 0;
+      saveState();
+      renderDashboard();
+      closeModal('withdraw-modal');
+      document.getElementById('withdraw-amount').value = '';
+      updateWithdrawCalc();
+      showToast(`Withdrawal submitted: ${net.toFixed(2)} USDT (after 8% fee)`);
+    }
+
+    // ==================== VIP ACTIVATION (RESETS BALANCE TO 0) & DAILY QUANT ====================
+    function activateVIP(level) {
+      const pkg = VIP_PACKAGES.find(v => v.level === level);
+      if (!pkg) return;
+      if (state.balance < pkg.price) {
+        showToast(`Need at least ${pkg.price} USDT to activate VIP ${pkg.level}.`);
+        openModal('deposit-modal');
+        return;
+      }
+      // Reset entire current balance to 0.00 USDT on VIP purchase
+      state.balance = 0;
+      state.vipLevel = pkg.level;
+      state.dailyYield = pkg.daily;
+      state.cycleDays = 0;
+      state.cycleAccumulated = 0;
+      saveState();
+      renderDashboard();
+      renderVIPs();
+      showToast(`VIP ${pkg.level} activated! Balance reset to 0.00 USDT. Daily profit: $${pkg.daily}/day.`);
+    }
+
+    function claimDailyYield() {
+      if (state.vipLevel === 0) {
+        showToast('Activate a VIP package first (starts at VIP 1 — 100 USDT).');
+        switchPage('vip');
+        return;
+      }
+      if (state.cycleDays >= 3) {
+        showToast('3-day cycle complete! You can now withdraw your accumulated profit.');
+        openModal('withdraw-modal');
+        return;
+      }
+      state.cycleDays += 1;
+      state.cycleAccumulated += state.dailyYield;
+      state.balance += state.dailyYield;
+      saveState();
+      renderDashboard();
+      if (state.cycleDays === 3) {
+        showToast(`Day 3/3 complete! $${state.cycleAccumulated.toFixed(2)} unlocked for withdrawal.`);
+      } else {
+        showToast(`+$${state.dailyYield.toFixed(2)} credited (Day ${state.cycleDays}/3).`);
+      }
+    }
+
+    // ==================== RENDERERS ====================
+    function renderDashboard() {
+      document.getElementById('balance-val').textContent = state.balance.toFixed(2);
+      document.getElementById('daily-yield-val').textContent = `$${state.dailyYield.toFixed(2)}`;
+      document.getElementById('cycle-acc-val').textContent = `$${state.cycleAccumulated.toFixed(2)}`;
+      document.getElementById('cycle-days-val').textContent = `Day ${state.cycleDays}/3`;
+      document.getElementById('user-vip-badge').textContent = `VIP ${state.vipLevel}`;
+      document.getElementById('mine-username').textContent = state.user || 'Trader';
+      document.getElementById('mine-vip-status').textContent = `VIP ${state.vipLevel}`;
+      document.getElementById('ai-active-plan').textContent = state.vipLevel ? `VIP ${state.vipLevel}` : 'None';
+      document.getElementById('ai-accumulated').textContent = `$${state.cycleAccumulated.toFixed(2)}`;
+      document.getElementById('ai-next-payout').textContent = state.cycleDays >= 3 ? 'Ready!' : `${3 - state.cycleDays}d left`;
+    }
+
+    function renderVIPs() {
+      const container = document.getElementById('vip-list');
+      container.innerHTML = VIP_PACKAGES.map(pkg => {
+        const threeDay = pkg.daily * 3;
+        const isActive = state.vipLevel === pkg.level;
+        return `
+          <div class="glass-card ${isActive ? 'gold-card' : ''} relative overflow-hidden rounded-2xl p-4 transition hover:border-[#f9df8b]/40">
+            <div class="mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#fff0b8] via-[#f5cf6e] to-[#dfa630] px-2.5 py-1 text-xs font-extrabold text-[#070a12] shadow-[0_0_12px_rgba(229,179,66,0.3)]">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                  VIP ${pkg.level}
+                </span>
+                <span class="text-xs text-slate-400">${pkg.days} Days</span>
+              </div>
+              <div class="text-lg font-extrabold text-[#f9df8b]">${pkg.price} <span class="text-xs font-semibold">USDT</span></div>
+            </div>
+            <div class="mb-3.5 grid grid-cols-3 gap-2 rounded-xl border border-white/[0.06] bg-[#040711]/60 p-2.5">
+              <div>
+                <small class="block text-[10px] text-slate-400">Daily Profit</small>
+                <strong class="text-xs font-bold text-emerald-400">$${pkg.daily}</strong>
+              </div>
+              <div>
+                <small class="block text-[10px] text-slate-400">3-Day Payout</small>
+                <strong class="text-xs font-bold text-[#f9df8b]">$${threeDay}</strong>
+              </div>
+              <div>
+                <small class="block text-[10px] text-slate-400">Total (45d)</small>
+                <strong class="text-xs font-bold text-white">$${(pkg.daily * pkg.days).toLocaleString()}</strong>
+              </div>
+            </div>
+            <button onclick="activateVIP(${pkg.level})" class="btn-gold w-full rounded-xl py-2.5 text-xs font-bold">
+              ${isActive ? 'Active Plan ✓' : `Activate VIP ${pkg.level} — ${pkg.price} USDT`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function quoteCardHtml(q) {
+      const isUp = q.change >= 0;
+      const priceStr = q.price.toLocaleString(undefined, {
+        minimumFractionDigits: q.price < 1 ? 4 : 2,
+        maximumFractionDigits: q.price < 1 ? 4 : 2
+      });
+      return `
+        <div class="glass-card flex items-center justify-between rounded-2xl px-3.5 py-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#f9df8b]/20 bg-white/5 text-xs font-bold text-[#f9df8b]">${q.symbol}</div>
+            <div>
+              <strong class="block text-sm font-bold">${q.symbol} <span class="text-xs font-normal text-slate-400">/ USDT</span></strong>
+              <small class="text-[11px] text-slate-400">${q.name}</small>
+            </div>
+          </div>
+          <div class="text-right">
+            <strong class="block text-sm font-bold">$${priceStr}</strong>
+            <span class="mt-0.5 inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${isUp ? 'bg-emerald-500/15 text-emerald-400' : 'bg-red-500/15 text-red-400'}">
+              ${isUp ? '+' : ''}${q.change.toFixed(2)}%
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuotes() {
+      document.getElementById('quotes-list').innerHTML = QUOTES.map(quoteCardHtml).join('');
+      document.getElementById('home-quotes-preview').innerHTML = QUOTES.slice(0, 3).map(quoteCardHtml).join('');
+    }
+
+    function animateSparkline() {
+      const pts = [];
+      let y = 46;
+      for (let i = 0; i <= 8; i++) {
+        y = Math.max(8, Math.min(50, y - (Math.random() * 7 - 2)));
+        pts.push([i * 40, Math.round(y)]);
+      }
+      const lineD = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p[0]},${p[1]}`).join(' ');
+      const areaD = `${lineD} L320,60 L0,60 Z`;
+      const lineEl = document.getElementById('spark-line');
+      const areaEl = document.getElementById('spark-area');
+      if (lineEl && areaEl) {
+        lineEl.setAttribute('d', lineD);
+        areaEl.setAttribute('d', areaD);
+      }
+    }
+
+    function initApp() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      const mainApp = document.getElementById('main-app');
+      mainApp.classList.remove('hidden');
+      mainApp.classList.add('flex');
+      renderDashboard();
+      renderVIPs();
+      renderQuotes();
+    }
+
+    // Simulated live ticker & AI chart pulse
+    setInterval(() => {
+      QUOTES.forEach(q => {
+        const delta = (Math.random() - 0.48) * 0.004;
+        q.price = Math.max(0.01, q.price * (1 + delta));
+        q.change += delta * 100;
+      });
+      if (state.loggedIn) {
+        renderQuotes();
+        animateSparkline();
+      }
+    }, 3500);
+
+    if (state.loggedIn) {
+      initApp();
+    }
+  </script>
+</body>
+</html>
